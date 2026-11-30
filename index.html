@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全体納会 2027.1.10（日）</title>
+<style>
+  :root {
+    --bg: #fff8ee;
+    --card: #ffffff;
+    --ink: #3a2a1a;
+    --sub: #8a6a4a;
+    --accent: #ff7a1a;
+    --accent-2: #ffb02e;
+    --accent-soft: #ffeed6;
+    --line: #ffe0b8;
+  }
+  body {
+    background:
+      radial-gradient(circle at 10% 0%, #ffe3b3 0, transparent 40%),
+      radial-gradient(circle at 90% 10%, #ffd0a8 0, transparent 35%),
+      var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 64px; }
+
+  /* ヘッダー */
+  header.hero {
+    text-align: center;
+    padding: 56px 20px 40px;
+  }
+  .hero .label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 54px);
+    margin: 0 0 8px;
+    letter-spacing: .08em;
+    background: linear-gradient(90deg, #ff5f1f, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .emoji-row { font-size: 28px; margin-bottom: 8px; }
+  .hero .date {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* セクション */
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(255, 122, 26, .08);
+  }
+  section h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2 .num {
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    width: 26px; height: 26px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 17px; font-weight: 600; }
+  .highlight {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  /* 日時・会場 */
+  dl.info { margin: 0; display: grid; grid-template-columns: 6em 1fr; row-gap: 14px; }
+  dl.info dt { color: var(--sub); font-size: 14px; padding-top: 2px; }
+  dl.info dd { margin: 0; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px 10px;
+    background: var(--bg);
+  }
+  .link-btn {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+
+  /* タイムテーブル */
+  table.tt { width: 100%; border-collapse: collapse; }
+  table.tt th, table.tt td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.tt th { width: 8.5em; color: var(--accent); font-weight: 700; white-space: nowrap; }
+  table.tt tr:last-child th, table.tt tr:last-child td { border-bottom: none; }
+  .note { font-size: 13px; color: var(--sub); margin-top: 12px; }
+
+  /* 動画 */
+  .video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eee9e2;
+  }
+  .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sub); font-size: 15px;
+  }
+
+  /* フォーム */
+  .cta { text-align: center; }
+  .cta { background: linear-gradient(135deg, #fff1dc, #ffe2c4); }
+  .cta .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6a1a, var(--accent-2));
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 999px;
+    margin-top: 8px;
+    box-shadow: 0 6px 16px rgba(255, 106, 26, .35);
+  }
+  .cta .btn:hover { opacity: .9; }
+
+  footer { text-align: center; font-size: 12px; color: var(--sub); margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="emoji-row">🎉✨🍊</div>
+  <div class="label">ALL HANDS</div>
+  <h1>全体納会</h1>
+  <div class="date">📅 2027年1月10日（日）10:00〜16:00</div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 納会について -->
+  <section>
+    <h2><span class="num">1</span>🌱 納会について</h2>
+    <p class="lead">🚀 納会は、自分の可能性を広げるための場です。</p>
+    <p>自分のマーケティングだけでなく、弊社でやることで、できることはもっと広がっていきます。</p>
+    <p>だからこそ、納会では「自分がやりたいこと」を中心に話していきたいと思っています。参加することで、これからの方向性が少しずつ見えてくるはずです。</p>
+    <div class="highlight">どんどん自分の可能性を広げていくために、ぜひ参加してください！🙌</div>
+  </section>
+
+  <!-- 2. 日時・会場 -->
+  <section>
+    <h2><span class="num">2</span>📍 日時・会場</h2>
+    <dl class="info">
+      <dt>📅 日時</dt>
+      <dd>2027年1月10日（日）<br>10:00〜16:00</dd>
+
+      <dt>🏢 会場</dt>
+      <dd>
+        グレースバリ池袋 B1<br>
+        <a class="link-btn" href="https://maps.app.goo.gl/jcxw4zYJM1Q9Li9L6" target="_blank" rel="noopener">Googleマップで見る →</a>
+      </dd>
+
+      <dt>🙋 参加方法</dt>
+      <dd>
+        <div class="tags">
+          <span class="tag">🚃 現地参加（東京都内・池袋）</span>
+          <span class="tag">💻 オンライン参加</span>
+        </div>
+      </dd>
+    </dl>
+  </section>
+
+  <!-- 3. タイムテーブル -->
+  <section>
+    <h2><span class="num">3</span>⏰ タイムテーブル</h2>
+    <!-- 時間が決まったら、下の行を書きかえてください（行は増やしても減らしてもOK） -->
+    <table class="tt">
+      <tr><th>10:00</th><td>🎬 開始</td></tr>
+      <tr><th>&nbsp;</th><td>🏆 表彰</td></tr>
+      <tr><th>&nbsp;</th><td>📊 各事業部からの報告</td></tr>
+      <tr><th>&nbsp;</th><td>🔥 社長からのビジトレ</td></tr>
+      <tr><th>&nbsp;</th><td>💡 菅原からのビジトレ</td></tr>
+      <tr><th>16:00</th><td>👏 納会終了</td></tr>
+      <tr><th>16:00〜</th><td>🍻 アフター（メンバー同士の交流会）</td></tr>
+    </table>
+    <p class="note">※ 途中の時間は決まり次第のせます。内容・時間は変更になる場合があります。</p>
+  </section>
+
+  <!-- 4. 動画 -->
+  <section>
+    <h2><span class="num">4</span>🎥 動画</h2>
+    <div class="video" style="aspect-ratio: 4 / 3;">
+      <iframe src="https://player.vimeo.com/video/1251380980?h=b367b571ea&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="全体納会の動画"></iframe>
+    </div>
+  </section>
+
+  <!-- 5. 参加フォーム -->
+  <section class="cta">
+    <h2 style="justify-content:center;"><span class="num">5</span>📝 参加フォーム</h2>
+    <p>参加される方は、こちらのフォームから回答をお願いします。</p>
+    <a class="btn" href="https://forms.gle/qbekSQ7ks4JJoHsc7" target="_blank" rel="noopener">👉 納会参加フォームへ</a>
+  </section>
+
+  <footer>みなさんに会えるのを楽しみにしています！🧡</footer>
+</main>
+
+</body>
+</html>
