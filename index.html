@@ -143,6 +143,7 @@
   }
   .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video .video-guard { position: absolute; top: 0; right: 0; width: 60px; height: 180px; z-index: 2; }
+  .video .video-guard-logo { position: absolute; right: 6px; bottom: 2px; width: 56px; height: 36px; z-index: 2; }
   .video .placeholder {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
@@ -236,6 +237,8 @@
       <iframe src="https://player.vimeo.com/video/1252052523?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="全体納会の動画" id="nokai-video"></iframe>
       <!-- 右上の「いいね・後で見る・シェア・埋め込み」ボタンを押せないようにふさぐ -->
       <div class="video-guard" aria-hidden="true"></div>
+      <!-- 右下の vimeo ロゴを押せないようにふさぐ -->
+      <div class="video-guard-logo" aria-hidden="true"></div>
     </div>
   </section>
 
