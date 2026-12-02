@@ -232,7 +232,7 @@
   <section>
     <h2><span class="num">4</span>🎥 動画</h2>
     <div class="video">
-      <iframe src="https://player.vimeo.com/video/1251380980?h=b367b571ea&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="全体納会の動画" id="nokai-video"></iframe>
+      <iframe src="https://player.vimeo.com/video/1252052523?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="全体納会の動画" id="nokai-video"></iframe>
     </div>
   </section>
 
@@ -246,14 +246,33 @@
   <footer>よろしくお願いします！🧡</footer>
 </main>
 
-<!-- 動画が終わったら最初の画面に戻す（Vimeoの「ほかの動画」画面を出さないため） -->
+<!-- 動画の最後で止める（Vimeoの「ほかの動画」画面やシェア画面を出さないため） -->
 <script src="https://player.vimeo.com/api/player.js"></script>
 <script>
   (function () {
     var el = document.getElementById('nokai-video');
     if (!el || !window.Vimeo) return;
     var player = new Vimeo.Player(el);
-    player.on('ended', function () { player.unload(); });
+    var stopped = false;
+    // 終わる直前で一時停止して、最後の場面のまま止めておく
+    player.on('timeupdate', function (d) {
+      if (!stopped && d.duration && d.seconds >= d.duration - 0.4) {
+        stopped = true;
+        player.pause();
+      }
+    });
+    // もう一度再生したときのために、巻き戻したら止める合図を戻す
+    player.on('seeked', function (d) {
+      if (d.duration && d.seconds < d.duration - 0.4) stopped = false;
+    });
+    player.on('play', function (d) {
+      if (stopped && d.duration && d.seconds >= d.duration - 0.4) {
+        player.setCurrentTime(0);
+        stopped = false;
+      }
+    });
+    // 万一最後まで行ってしまったら、最初の画面に戻す
+    player.on('ended', function () { stopped = false; player.unload(); });
   })();
 </script>
 </body>
